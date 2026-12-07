@@ -205,9 +205,11 @@ async function vPrev(a){
   <div class="row" style="color:var(--ok);font-size:13px"><span>ربحك (لا يظهر للعميل)</span><span>${fmt(c.profit)} ${CUR[q.cur]}</span></div></div>
   <button class="btn" id="sh" type="button">مشاركة PDF (واتساب وغيره)</button><div style="height:10px"></div>
   <div class="g2"><button class="btn sec" id="wa" type="button">رسالة واتساب نصية</button><button class="btn sec" id="dl" type="button">فتح / تنزيل PDF</button></div><div style="height:10px"></div>
-  <div class="g2"><button class="btn sec" id="ed" type="button">تعديل العرض</button><button class="btn danger" id="rm" type="button">حذف</button></div>`;
+  <div class="g2"><button class="btn sec" id="ed" type="button">تعديل العرض</button><button class="btn danger" id="rm" type="button">حذف</button></div><div style="height:10px"></div>
+  <button class="btn sec" id="toinv" type="button">تحويل إلى فاتورة ضريبية ←</button>`;
   $('#bk').onclick=()=>{view='home';cur=null;history.replaceState({v:'home'},'');render()};
   $('#ed').onclick=()=>go('form',q);
+  $('#toinv').onclick=()=>{try{const m=1+(+q.margin||0)/100;const ls=q.lines.map(l=>({d:l.d,u:l.u||'وحدة',q:lineQty(l),p:r2((+l.c||0)*m)}));localStorage.setItem('inv_import',JSON.stringify({client:q.client||'',clientPhone:q.clientPhone||'',lines:ls}));location.href='https://ibrahimnassar95.github.io/zatca-invoices/'}catch(e){toast('تعذر التحويل')}};
   $('#rm').onclick=function(){if(this.dataset.s){Q=Q.filter(x=>x.id!==q.id);save();view='home';render();toast('تم الحذف')}else{this.dataset.s=1;this.textContent='اضغط مرة ثانية للتأكيد'}};
   $('#wa').onclick=()=>waText(q);
   try{pages=await renderQuote(q);pg=0;showPage()}catch(e){$('#pv').innerHTML='<div class="empty" style="color:#c00">تعذر تجهيز العرض</div>';console.error(e)}
