@@ -116,7 +116,7 @@ function render(){
   const a=$('#app');
   ({home:vHome,form:vForm,prev:vPrev,settings:vSettings,paywall:vPaywall}[view]||vHome)(a);
 }
-const top=(t,b)=>`<div class="top">${b?`<button class="ib" id="bk" aria-label="رجوع">→</button>`:''}<h1>${t}</h1>${b==='home'?'':''}</div>`;
+const topbar=(t,b)=>`<div class="top">${b?`<button class="ib" id="bk" aria-label="رجوع">→</button>`:''}<h1>${t}</h1>${b==='home'?'':''}</div>`;
 
 /* ---------- home ---------- */
 function vHome(a){
@@ -145,7 +145,7 @@ function newQuote(){
 /* ---------- form ---------- */
 function vForm(a){
   const q=cur;tradeSel=q.trade||tradeSel;
-  a.innerHTML=`${top(q.id?'تعديل العرض':'عرض سعر جديد',1)}
+  a.innerHTML=`${topbar(q.id?'تعديل العرض':'عرض سعر جديد',1)}
   <div class="card"><label>اسم العميل</label><input id="cl" value="${esc(q.client)}" placeholder="مثال: أبو محمد" autocomplete="off">
   <label>جوال العميل (اختياري، للواتساب)</label><input id="cp" class="num" inputmode="tel" value="${esc(q.clientPhone)}" placeholder="05xxxxxxxx" autocomplete="off"></div>
   <h2>نوع العمل</h2><div class="chips" id="tr">${Object.keys(TRADES).map(t=>`<button class="chip ${tradeSel===t?'on':''}" data-t="${t}" type="button">${t}</button>`).join('')}</div>
@@ -199,7 +199,7 @@ function vForm(a){
 let pages=[],pg=0;
 async function vPrev(a){
   const q=cur,c=calc(q);
-  a.innerHTML=`${top(esc(q.no),1)}
+  a.innerHTML=`${topbar(esc(q.no),1)}
   <div class="prev" id="pv"><div class="empty" style="color:#999">جاري تجهيز العرض…</div></div><div class="pager" id="pgr"></div>
   <div class="card"><div class="row"><span>المجموع</span><span>${fmt(c.sub)} ${CUR[q.cur]}</span></div>${q.vat?`<div class="row"><span>الضريبة ${q.vatRate}%</span><span>${fmt(c.vat)} ${CUR[q.cur]}</span></div>`:''}<div class="row tot"><span>الإجمالي</span><span>${fmt(c.total)} ${CUR[q.cur]}</span></div>
   <div class="row" style="color:var(--ok);font-size:13px"><span>ربحك (لا يظهر للعميل)</span><span>${fmt(c.profit)} ${CUR[q.cur]}</span></div></div>
@@ -347,7 +347,7 @@ function makePDF(pgs){
 
 /* ---------- settings ---------- */
 function vSettings(a){
-  a.innerHTML=`${top('إعدادات الورشة',1)}
+  a.innerHTML=`${topbar('إعدادات الورشة',1)}
   <div class="card"><label>شعار الورشة</label><div class="logo-box">${S.logo?`<img src="${S.logo}" alt="">`:'<div class="ph">لا يوجد</div>'}<div style="flex:1"><button class="btn sec" id="lg" type="button" style="padding:11px">${S.logo?'تغيير الشعار':'رفع الشعار'}</button>${S.logo?'<button class="btn danger" id="lr" type="button" style="padding:9px;margin-top:6px;font-size:14px">إزالة</button>':''}</div></div><input type="file" id="lf" accept="image/*" style="display:none">
   <label>اسم الورشة / المؤسسة</label><input id="sn" value="${esc(S.name)}" placeholder="مثال: ورشة النور للألمنيوم">
   <label>رقم الجوال</label><input id="sp" class="num" inputmode="tel" value="${esc(S.phone)}" placeholder="05xxxxxxxx">
@@ -369,7 +369,7 @@ function vSettings(a){
 
 /* ---------- paywall (placeholder) ---------- */
 function vPaywall(a){
-  a.innerHTML=`${top('الاشتراك',1)}
+  a.innerHTML=`${topbar('الاشتراك',1)}
   <div class="hero"><b>خلصت عروضك المجانية (${FREE} من ${FREE})</b><small>اشترك لتكمل بدون حدود. عروضك السابقة تبقى محفوظة وتقدر تفتحها وتشاركها.</small></div>
   <div class="plan best"><b>شهري</b><div class="p">29 <small>ر.س / شهر</small></div><ul><li>عروض أسعار بلا حدود</li><li>شعار ورشتك على كل عرض</li><li>جميع المهن والقوالب</li></ul></div>
   <div class="plan"><b>سنوي <small style="color:var(--ok)">وفّر شهرين</small></b><div class="p">290 <small>ر.س / سنة</small></div></div>
