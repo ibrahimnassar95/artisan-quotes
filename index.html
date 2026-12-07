@@ -48,7 +48,7 @@ h2{font-size:15px;color:var(--gold);margin:18px 2px 8px}
 .line{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .line .hd{display:flex;gap:8px;align-items:center;margin-bottom:8px}.line .hd input{flex:1}
 .line .del{background:none;border:0;color:var(--bad);font-size:20px;padding:6px}
-.line .pr{font-size:12.5px;color:var(--mut);margin-top:8px;display:flex;justify-content:space-between}.line .pr b{color:var(--gold2);direction:ltr}
+.line .pr{font-size:12.5px;color:var(--mut);margin-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.line .pr b{color:var(--gold2);direction:ltr}
 .sum{position:fixed;bottom:0;left:0;right:0;background:rgba(14,14,16,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);z-index:6}
 .sum .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .sum .t{font-size:12px;color:var(--mut)}.sum .v{font-size:20px;font-weight:800;color:var(--gold2);direction:ltr;text-align:right}
@@ -299,7 +299,7 @@ async function renderQuote(q){
   });
   // totals
   const hasNotes=!!q.notes,tl=wrap(S.terms.replace('{days}',q.validDays).replace('{dep}',q.deposit),24,W-2*M,400),nl=hasNotes?wrap(q.notes,24,W-2*M-300,400):[];
-  const need=40+(q.vat?110:56)+80+ (+q.deposit?60:0)+ 50+tl.length*34+(nl.length?nl.length*34+50:0)+(S.vatno?40:0)+150;
+  const need=190+40+(q.vat?110:56)+80+ (+q.deposit?60:0)+ 50+tl.length*34+(nl.length?nl.length*34+50:0)+(S.vatno?40:0)+150;
   if(y+need>H-FOOT){push();newPage(false)}
   y+=34;const bw=470,bx=Lm;
   const cur$=CUR[q.cur];
@@ -311,14 +311,16 @@ async function renderQuote(q){
     row('المجموع',fmt(c.sub)+' '+cur$);y+=56;
     if(q.vat){row(`ضريبة القيمة المضافة ${q.vatRate}%`,fmt(c.vat)+' '+cur$);y+=54}
   }
-  rr(bx,y-4,bw,84,12,'#14120c');row('الإجمالي',fmt(c.total)+' '+cur$,true);x.fillStyle='#14120c';y+=84;
+  rr(bx,y-4,bw,66,12,'#14120c');row('الإجمالي',fmt(c.total)+' '+cur$,true);x.fillStyle='#14120c';y+=70;
   if(+q.deposit){T(`الدفعة المقدمة ${q.deposit}%:  ${fmt(c.dep)} ${cur$}`,26,y+36,{x:bx+bw,c:'#6b5a1c',w:700,al:'right',dir:'rtl'});y+=60}
   y=Math.max(y,y)+40;
   // terms
   x.fillStyle='#e6e1d2';x.fillRect(M,y,W-2*M,2);y+=44;
   T('الشروط',24,y,{c:'#8a8573',w:700});y+=14;tl.forEach(t=>{y+=36;T(t,24,y,{c:'#444'})});
   if(S.vatno){y+=44;T('الرقم الضريبي: '+S.vatno,24,y,{c:'#444'})}
-  y+=70;T('شكراً لثقتكم',34,y,{c:'#b8901f',w:800,x:W/2,al:'center'});
+  y+=70;
+  const sw=420;[['توقيع وختم المورّد',R-sw],['اعتماد العميل',Lm]].forEach(([lab,sx])=>{x.fillStyle='#cfc9bb';x.fillRect(sx,y+70,sw,2);T(lab,22,y+104,{c:'#8a8573',x:sx+sw,al:'right'})});
+  y+=190;T('شكراً لثقتكم',34,y,{c:'#b8901f',w:800,x:W/2,al:'center'});
   push();
   return pagesOut.map(p=>({url:p.cv.toDataURL('image/jpeg',.92),w:W,h:H}));
 }
